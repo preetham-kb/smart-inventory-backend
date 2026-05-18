@@ -1,0 +1,166 @@
+### Register admin
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Admin User",
+  "email": "admin@example.com",
+  "password": "admin123",
+  "role": "ADMIN"
+}
+
+### Login admin
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "admin123"
+}
+
+### Create product
+POST http://localhost:8080/api/products
+Content-Type: application/json
+Authorization: Bearer paste-token-here
+
+{
+  "name": "Wireless Mouse",
+  "sku": "WM-1001",
+  "category": "Electronics",
+  "price": 799.00,
+  "quantity": 8,
+  "reorderLevel": 10,
+  "supplierId": 1
+}
+
+### Get all products
+GET http://localhost:8080/api/products
+
+### Get product by id
+GET http://localhost:8080/api/products/1
+
+### Update product
+PUT http://localhost:8080/api/products/1
+Content-Type: application/json
+
+{
+  "name": "Wireless Mouse Pro",
+  "sku": "WM-1001",
+  "category": "Electronics",
+  "price": 999.00,
+  "quantity": 15,
+  "reorderLevel": 10,
+  "supplierId": 1
+}
+
+### Get low-stock products
+GET http://localhost:8080/api/products/low-stock
+
+### Delete product
+DELETE http://localhost:8080/api/products/1
+
+### Create supplier
+POST http://localhost:8080/api/suppliers
+Content-Type: application/json
+
+{
+  "name": "ABC Electronics Distributors",
+  "email": "sales@abcelectronics.com",
+  "phone": "+91 9876543210",
+  "address": "Bengaluru, Karnataka"
+}
+
+### Get all suppliers
+GET http://localhost:8080/api/suppliers
+
+### Get supplier by id
+GET http://localhost:8080/api/suppliers/1
+
+### Update supplier
+PUT http://localhost:8080/api/suppliers/1
+Content-Type: application/json
+
+{
+  "name": "ABC Electronics Pvt Ltd",
+  "email": "sales@abcelectronics.com",
+  "phone": "+91 9876543210",
+  "address": "Bengaluru, Karnataka"
+}
+
+### Delete supplier
+DELETE http://localhost:8080/api/suppliers/1
+
+### Add stock
+POST http://localhost:8080/api/stock-movements/in
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 5,
+  "reason": "Purchase from supplier"
+}
+
+### Remove stock
+POST http://localhost:8080/api/stock-movements/out
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 2,
+  "reason": "Customer order"
+}
+
+### Get product stock history
+GET http://localhost:8080/api/stock-movements/products/1
+
+### Create purchase order
+POST http://localhost:8080/api/purchase-orders
+Content-Type: application/json
+
+{
+  "supplierId": 1,
+  "productId": 1,
+  "quantity": 20,
+  "unitCost": 650.00
+}
+
+### Get all purchase orders
+GET http://localhost:8080/api/purchase-orders
+
+### Get pending purchase orders
+GET http://localhost:8080/api/purchase-orders/pending
+
+### Get purchase order by id
+GET http://localhost:8080/api/purchase-orders/1
+
+### Receive purchase order
+POST http://localhost:8080/api/purchase-orders/1/receive
+
+### Cancel purchase order
+DELETE http://localhost:8080/api/purchase-orders/1
+
+### Create customer order
+POST http://localhost:8080/api/customer-orders
+Content-Type: application/json
+
+{
+  "customerName": "Rahul Sharma",
+  "customerEmail": "rahul@example.com",
+  "productId": 1,
+  "quantity": 2
+}
+
+### Get all customer orders
+GET http://localhost:8080/api/customer-orders
+
+### Get placed customer orders
+GET http://localhost:8080/api/customer-orders/placed
+
+### Get customer order by id
+GET http://localhost:8080/api/customer-orders/1
+
+### Cancel customer order
+POST http://localhost:8080/api/customer-orders/1/cancel
+
+### Dashboard summary report
+GET http://localhost:8080/api/reports/dashboard-summary

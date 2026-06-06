@@ -61,7 +61,7 @@ src/main/java/com/ise/inventory
 | Customer Orders | `/api/customer-orders` |
 | Reports | `/api/reports/dashboard-summary` |
 
-## Run With H2
+## Run With H2gi
 
 ```bash
 mvn spring-boot:run
